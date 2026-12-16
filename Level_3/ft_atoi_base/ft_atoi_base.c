@@ -1,17 +1,4 @@
 
-int	max_index(const char *str)
-{
-	int	count;
-
-	count = 0;
-	while (*str)
-	{
-		count++;
-		str++;
-	}
-	return (--count);
-}
-
 int	get_index(char c, int str_base)
 {
 	char	*base;
@@ -21,13 +8,27 @@ int	get_index(char c, int str_base)
 		base = "0123456789abcdef";
 	else
 		base = "0123456789ABCDEF";
-
 	i = 0;
-	while (base[i] && base[i] != c)
+	while (i < str_base)
+	{
+		if (base[i] == c)
+			return (i);
 		i++;
-	if (!base[i] || i >= str_base)
-		return (-1);
-	return (i);
+	}
+	return (-1);
+}
+
+int	ft_max_index(char *str, int base)
+{
+	int	count;
+
+	count = 0;
+	while (get_index(*str, base) >= 0)
+	{
+		count++;
+		str++;
+	}
+	return (count);
 }
 
 int	ft_power(int base, int power)
@@ -35,38 +36,31 @@ int	ft_power(int base, int power)
 	int	result;
 
 	result = 1;
-	while (power)
-	{
+	while (power--)
 		result *= base;
-		power--;
-	}
 	return (result);
 }
 
-int	ft_atoi_base(const char *str, int str_base)
+int	ft_atoi_base( char *str, int str_base)
 {
 	long	result;
 	int		max_idx;
-	int		index;
 	int		sign;
 
 	sign = 1;
-	result = 0;
+	if (str_base > 16 || str_base < 2)
+		return (0);
 	if (*str == '-')
 	{
 		sign = -1;
 		str++;
 	}
-	max_idx = max_index(str);
-	if (max_idx < 0 || str_base > 16 || str_base < 2)
-		return (0);
-	while (*str)
-	{
-		index = get_index(*str, str_base);
-		if (index < 0)
-			return (0);
-		result += ft_power(str_base, max_idx) * index;
-		max_idx--;
+	max_idx = ft_max_index(str, str_base);
+	result = 0;
+	while (*str && max_idx-- > 0)
+	{ 
+		result += ft_power(str_base, max_idx)
+			* get_index(*str, str_base);
 		str++;
 	}
 	return (result * sign);
@@ -75,8 +69,6 @@ int	ft_atoi_base(const char *str, int str_base)
 /*
 #include <stdio.h>
 #include <limits.h>
-
-int	ft_atoi_base(const char *str, int str_base);
 
 int	main(void)
 {
@@ -103,16 +95,16 @@ int	main(void)
 	printf("%d\n", ft_atoi_base("-80000000", 16));       // INT_MIN
 
 	// Invalid characters
-	printf("%d\n", ft_atoi_base("12G45", 16));           // Invalid
-	printf("%d\n", ft_atoi_base("10201", 2));            // Invalid
-	printf("%d\n", ft_atoi_base("123", 2));              // Invalid
+	printf("%d\n", ft_atoi_base("12G45", 16));           // 18
+	printf("%d\n", ft_atoi_base("10201", 2));            // 2
+	printf("%d\n", ft_atoi_base("123", 2));              // 1
 
-	// Invalid bases
+	// // Invalid bases
 	printf("%d\n", ft_atoi_base("123", 1));              // Invalid
 	printf("%d\n", ft_atoi_base("123", 17));             // Invalid
+	printf("%d\n", ft_atoi_base(" ", 16));                // Invalid
 
-	// Empty string
-	printf("%d\n", ft_atoi_base("", 16));                // Invalid
+	printf("%d\n", ft_atoi_base("F F", 16));                // 15
 
 	return (0);
 }
