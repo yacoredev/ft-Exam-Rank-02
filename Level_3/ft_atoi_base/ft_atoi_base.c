@@ -23,11 +23,8 @@ int	ft_max_index(char *str, int base)
 	int	count;
 
 	count = 0;
-	while (get_index(*str, base) >= 0)
-	{
+	while (get_index(str[count], base) >= 0)
 		count++;
-		str++;
-	}
 	return (count);
 }
 
@@ -40,26 +37,30 @@ int	ft_power(int base, int power)
 		result *= base;
 	return (result);
 }
-
+/*
+    * handel sign - and base number
+    * while max_power >= 0 convert to base 10
+	* get the maximum index to do it
+*/
 int	ft_atoi_base( char *str, int str_base)
 {
 	long	result;
-	int		max_idx;
+	int		power;
 	int		sign;
 
-	sign = 1;
 	if (str_base > 16 || str_base < 2)
 		return (0);
+	sign = 1;
 	if (*str == '-')
 	{
 		sign = -1;
 		str++;
 	}
-	max_idx = ft_max_index(str, str_base);
+	power = ft_max_index(str, str_base);
 	result = 0;
-	while (*str && max_idx-- > 0)
+	while (power-- > 0)
 	{ 
-		result += ft_power(str_base, max_idx)
+		result += ft_power(str_base, power)
 			* get_index(*str, str_base);
 		str++;
 	}
