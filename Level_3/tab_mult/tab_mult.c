@@ -25,14 +25,12 @@ void	ft_putnbr(int n)
 
 void	tab_mult(int n)
 {
-	char	c;
 	int	i;
 
 	i = 1;
 	while (i <= 9)
 	{
-		c = i + '0';
-		write (1, &c, 1);
+		ft_putnbr(i);
 		write (1, " x ", 3);
 		ft_putnbr(n);
 		write (1, " = ", 3);
