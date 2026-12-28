@@ -1,9 +1,9 @@
 #include <stdlib.h>
 
-size_t	ft_nbrlen(int nbr)
+int	ft_nbrlen(int nbr)
 {
-	size_t	i;
-	size_t	len;
+	int	len;
+	int	i;
 
 	len = 0;
 	if (nbr <= 0)
