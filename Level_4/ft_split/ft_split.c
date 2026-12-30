@@ -1,5 +1,6 @@
 #include <stdlib.h>
 
+/*	We should not use "free" to free memory if we are not asked to do so  */
 char	**free_mem(char **arr, int i)
 {
 	while (i--)
